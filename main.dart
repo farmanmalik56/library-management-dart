@@ -1,59 +1,31 @@
 import 'dart:io';
-import 'dart:math';
 
 void main() {
-  BankAccount account = BankAccount();
-  print("Enter  how many user data you want store ");
-  int f = int.parse(stdin.readLineSync()!);
-  for (int i = 1; i <= f; i++) {
-    BankAccount account = BankAccount();
-    print("Plz Enter your name ");
-    account.onwerName = stdin.readLineSync();
-    print(
-      "plz choose your work in bank \npress 1 for deposit money \npress 2 for withdraw \n press 3 for checking ",
-    );
-    int x = int.parse(stdin.readLineSync()!);
-    if (x == 1) {
-      print("Plz enter amount that you want deposit");
-      double x = double.parse(stdin.readLineSync()!);
-      print("Your ownerName ${account.onwerName}");
-      account.deposit(x);
-    } else if (x == 2) {
-      print("Plz enter amount that you want withdraw");
-      double x = double.parse(stdin.readLineSync()!);
-      print("Your ownerName ${account.onwerName}");
-      account.withdraw(x);
-    } else if (x == 3) {
-      print("Your ownerName ${account.onwerName}");
-      account.checkBalance();
-    }
-  }
+  Car car = Car("toyota", "red", 120);
+  car.start();
+  car.accelerate();
+  car.stop();
 }
 
-class BankAccount {
-  String? onwerName;
-  double balance = 0;
+class Car {
+  String? brand;
+  String? color;
+  int speed = 120;
 
-  void deposit(double x) {
-    double y = x;
-    balance = balance + x;
-    print("The deposit money is $y");
-    print("total balance $balance");
+  Car(this.brand, this.color, this.speed) {
+    print("Brand: $brand");
+    print("Color: $color");
+    print("Speed: $speed");
+  }
+  void start() {
+    print("that the car is starting ");
   }
 
-  void withdraw(double x) {
-    double withdraw;
-    withdraw = x;
-    if (balance >= x) {
-      balance = balance - x;
-      print("The amonut of withdraw$withdraw");
-      print("total balance $balance");
-    } else
-      print("Your withdraw amount $x less then your your bankbalance $balance");
+  void accelerate() {
+    print("the speed of the car");
   }
 
-  void checkBalance() {
-    //balance = balance + deposit;
-    print("total balance $balance");
+  void stop() {
+    print("the speed of the car");
   }
 }
